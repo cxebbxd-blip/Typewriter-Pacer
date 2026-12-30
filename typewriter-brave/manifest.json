@@ -1,0 +1,24 @@
+{
+  "manifest_version": 3,
+  "name": "Typewriter Practice Pacer",
+  "version": "0.4.0",
+  "homepage_url": "https://github.com/cxebbxd-blip/Typewriter-Pacer",
+  "permissions": ["storage"],
+  "description": "Pace Typewriter practice sessions with saved settings, background timing and automatic lesson transitions.",
+  "action": { "default_title": "Stop Typewriter Pacer" },
+  "background": { "service_worker": "clock.js" },
+  "content_scripts": [
+    {
+      "matches": ["https://at4.typewriter.at/*", "https://edu.typewriter.at/*"],
+      "js": ["canvas-reader.js"],
+      "run_at": "document_start",
+      "world": "MAIN"
+    },
+    {
+      "matches": ["https://at4.typewriter.at/*", "https://edu.typewriter.at/*"],
+      "js": ["keys.js", "preferences.js", "next.js", "advance.js", "panel.js", "lesson.js"],
+      "run_at": "document_idle",
+      "world": "ISOLATED"
+    }
+  ]
+}

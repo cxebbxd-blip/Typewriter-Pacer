@@ -1,0 +1,13 @@
+{
+  "name": "typewriter-pacer",
+  "version": "0.4.0",
+  "private": true,
+  "license": "MIT",
+  "repository": "github:cxebbxd-blip/Typewriter-Pacer",
+  "description": "Local tests for the Typewriter Practice Pacer Brave extension",
+  "scripts": {
+    "test": "node tests/clock-test.cjs && node tests/keys-test.cjs && node tests/preferences-test.cjs && node tests/panel-test.cjs && node --test tests/next-test.cjs && node tests/lesson-test.cjs && node --test tests/transition-test.cjs"
+  },
+  "engines": { "node": ">=20" },
+  "devDependencies": { "@napi-rs/canvas": "0.1.100" }
+}
